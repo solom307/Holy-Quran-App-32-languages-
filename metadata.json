@@ -1,0 +1,6 @@
+{
+  "name": "تطبيق القرآن الكريم وتراجم متعددة بدون إنترنت",
+  "description": "تطبيق القرآن الكريم كامل بالرسم العثماني مع ترجمات بلغات عالمية متعددة وتفسير ميسر، يعمل بالكامل بدون إنترنت مع إمكانية التثبيت PWA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

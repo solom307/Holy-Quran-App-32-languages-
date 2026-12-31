@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/* Official King Fahd Complex Madinah Mushaf font (KFGQPC Uthmanic Script HAFS v18) */
+@font-face {
+  font-family: 'KFGQPC Uthmanic Hafs';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/uthmanic-hafs-v18.woff2') format('woff2');
+}
+
+:root {
+  --bg-color: #FBF9F4; 
+  --text-primary: #18221D;
+  --text-secondary: #4B5563;
+  --card-bg: #FFFFFF;
+  --card-border: #E8E3D7;
+  --header-bg: #064E3B;
+  --primary-emerald: #065F46;
+  --primary-light: #ECFDF5;
+  --gold-accent: #D97706;
+  --translation-box-bg: #F5F3EC;
+  --translation-box-border: #E2DCCF;
+  --translation-text: #1F2937;
+  --bottom-nav-bg: #FFFFFF;
+  --bottom-nav-border: #E5E7EB;
+}
+
+body.dark-mode {
+  --bg-color: #101513; 
+  --text-primary: #F9FAFB;
+  --text-secondary: #D1D5DB;
+  --card-bg: #18211D;
+  --card-border: #283730;
+  --header-bg: #072B20;
+  --primary-emerald: #34D399;
+  --primary-light: #064E3B;
+  --gold-accent: #F59E0B;
+  --translation-box-bg: #1B2621;
+  --translation-box-border: #2E4138;
+  --translation-text: #F8FAFC;
+  --bottom-nav-bg: #141C18;
+  --bottom-nav-border: #24322B;
+}
+
+body {
+  font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden; 
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-amiri {
+  font-family: 'Amiri', serif;
+}
+
+.font-quran {
+  font-family: 'KFGQPC Uthmanic Hafs', 'Amiri', serif;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  letter-spacing: 0;
+  font-variant-ligatures: normal;
+  font-feature-settings: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.font-cairo {
+  font-family: 'Cairo', sans-serif;
+}
+
+/* Quranic typography & justification (exact Madinah Mushaf rendering) */
+.quran-text {
+  font-family: 'KFGQPC Uthmanic Hafs', 'Amiri', serif;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  font-size: 1.9rem;
+  line-height: 2.35;
+  letter-spacing: 0;
+  word-spacing: 0.04em;
+  font-variant-ligatures: normal;
+  font-feature-settings: normal;
+  text-rendering: optimizeLegibility;
+  text-align: justify;
+  text-justify: inter-word;
+  color: var(--text-primary);
+}
+
+/* Ayah end ornamental medallion */
+.ayah-end {
+  font-family: 'Amiri', serif;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-accent);
+  font-size: 2.2rem;
+  margin: 0 8px;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+.ayah-end-num {
+  position: absolute;
+  font-size: 0.85rem;
+  font-family: 'Cairo', sans-serif;
+  color: var(--primary-emerald);
+  font-weight: 700;
+}
+
+/* Translation text styling */
+.translation-content {
+  color: var(--translation-text) !important;
+  line-height: 1.85;
+  word-break: break-word;
+}
+
+/* Main View Container */
+.view-section {
+  height: 100%;
+  overflow-y: auto;
+  padding-bottom: 95px; 
+  animation: fadeIn 0.25s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.4);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.6);
+}
+
+/* Toast */
+#toast {
+  position: fixed;
+  bottom: 85px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 50;
+  pointer-events: none;
+}
+#toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0.5rem);
+}
+
+/* Bookmark highlight animation */
+.bookmark-highlight {
+  animation: bookmarkPulse 2.8s ease-in-out;
+  border-color: #F59E0B !important;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.4), 0 8px 24px rgba(245, 158, 11, 0.15) !important;
+}
+
+@keyframes bookmarkPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+  }
+  30% {
+    transform: scale(1.01);
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.4), 0 8px 24px rgba(245, 158, 11, 0.25);
+  }
+  70% {
+    transform: scale(1.005);
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
